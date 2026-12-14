@@ -14,7 +14,7 @@ pipeline {
         }
          stage('Code security') {
             steps {
-                echo 'Hello Worldd'
+                echo 'Hello World'
             }
         }
     }
