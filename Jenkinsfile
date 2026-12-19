@@ -11,4 +11,13 @@ agent { node { label 'node-1' } }
         }
 
     }
+
+  post {
+    always {
+        echo 'post'
+        // send Email
+       // Trigger some other job
+      // update some JIRA status about the build.
+    }
+}
 }
