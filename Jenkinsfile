@@ -1,31 +1,41 @@
+
 pipeline {
-//    agent any
-agent { node { label 'node-1' } }
-environment {
-TEST_URL = "google.com"
-SSH = credentials("devopstest")
-}
+    agent {
+        node {
+            label 'node-1'
+        }
+    }
+
+    environment {
+        TEST_URL = "google.com"
+    }
 
     stages {
         stage('Compile') {
             steps {
-                //echo 'Hello World'
-                //error 'this is an error'
-                echo TEST_URL
-                echo SSH
-                sh 'env'
-                sh 'ansible -i 172.31.22.185, all -e ansible_user=${SSH_USR} --private-key=/path/to/private-key -m ping'
+                echo "${TEST_URL}"
+
+                withCredentials([
+                    sshUserPrivateKey(
+                        credentialsId: 'devopstest',
+                        keyFileVariable: 'SSH_KEY',
+                        usernameVariable: 'SSH_USR'
+                    )
+                ]) {
+                    sh '''
+                        ansible -i 172.31.22.185, all \
+                        -u "$SSH_USR" \
+                        --private-key="$SSH_KEY" \
+                        -m ping
+                    '''
+                }
             }
         }
-
     }
 
-  post {
-    always {
-        echo 'post'
-        // send Email
-       // Trigger some other job
-      // update some JIRA status about the build.
+    post {
+        always {
+            echo 'post'
+        }
     }
-}
 }
