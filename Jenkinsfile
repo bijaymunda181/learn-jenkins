@@ -3,6 +3,7 @@ pipeline {
 agent { node { label 'node-1' } }
 environment {
 TEST_URL = "google.com"
+SSH = credentials("devopstest")
 }
 
     stages {
@@ -11,6 +12,7 @@ TEST_URL = "google.com"
                 //echo 'Hello World'
                 //error 'this is an error'
                 echo TEST_URL
+                echo SSH
             }
         }
 
