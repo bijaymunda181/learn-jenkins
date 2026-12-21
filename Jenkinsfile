@@ -39,7 +39,8 @@ pipeline {
                     echo "Password: ${params.PASSWORD}"
                 }
             }
-            }
+         }
+         }
 
     stages {
         stage('Compile') {
