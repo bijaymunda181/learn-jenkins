@@ -9,6 +9,9 @@ pipeline {
     environment {
         TEST_URL = "google.com"
     }
+     options {
+            ansiColor('xterm')
+        }
 
     stages {
         stage('Compile') {
