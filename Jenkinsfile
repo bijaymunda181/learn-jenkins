@@ -10,7 +10,7 @@ TEST_URL = "google.com"
             steps {
                 //echo 'Hello World'
                 //error 'this is an error'
-                echo "TEST_URL"
+                echo TEST_URL
             }
         }
 
