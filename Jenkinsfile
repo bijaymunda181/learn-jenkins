@@ -13,6 +13,7 @@ SSH = credentials("devopstest")
                 //error 'this is an error'
                 echo TEST_URL
                 echo SSH
+                sh 'env'
             }
         }
 
