@@ -14,7 +14,7 @@ SSH = credentials("devopstest")
                 echo TEST_URL
                 echo SSH
                 sh 'env'
-                sh 'ansible -i 172.31.22.185, all -e ansible_user=${SSH_USR} -e --private-key=/path/to/private-key -m ping'
+                sh 'ansible -i 172.31.22.185, all -e ansible_user=${SSH_USR} --private-key=/path/to/private-key -m ping'
             }
         }
 
