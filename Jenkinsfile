@@ -1,12 +1,16 @@
 pipeline {
 //    agent any
 agent { node { label 'node-1' } }
+environment {
+TEST_URL = "google.com"
+}
 
     stages {
         stage('Compile') {
             steps {
-                echo 'Hello World'
-                error 'this is an error'
+                //echo 'Hello World'
+                //error 'this is an error'
+                echo "TEST_URL"
             }
         }
 
