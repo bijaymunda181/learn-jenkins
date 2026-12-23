@@ -60,6 +60,7 @@ pipeline {
                         --private-key="$SSH_KEY" \
                         -m ping
                     '''
+                    sh 'mvn --version'
                 }
             }
         }
