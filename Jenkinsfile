@@ -90,46 +90,53 @@
 // }
 
 
-pipeline {
-    agent any
-    stages {
-        stage('Non-Parallel Stage') {
-            steps {
-                echo 'This stage will be executed first.'
-            }
-        }
-        stage('Parallel Stage') {
+// pipeline {
+//     agent any
+//     stages {
+//         stage('Non-Parallel Stage') {
+//             steps {
+//                 echo 'This stage will be executed first.'
+//             }
+//         }
+//         stage('Parallel Stage') {
+//
+//             failFast true
+//             parallel {
+//                 stage('Branch A') {
+//
+//                     steps {
+//                         echo "On Branch A"
+//                     }
+//                 }
+//                 stage('Branch B') {
+//
+//                     steps {
+//                         echo "On Branch B"
+//                     }
+//                 }
+//                 stage('Branch C') {
+//
+//                     stages {
+//                         stage('Nested 1') {
+//                             steps {
+//                                 echo "In stage Nested 1 within Branch C"
+//                             }
+//                         }
+//                         stage('Nested 2') {
+//                             steps {
+//                                 echo "In stage Nested 2 within Branch C"
+//                             }
+//                         }
+//                     }
+//                 }
+//             }
+//         }
+//     }
+// }
 
-            failFast true
-            parallel {
-                stage('Branch A') {
-
-                    steps {
-                        echo "On Branch A"
-                    }
-                }
-                stage('Branch B') {
-
-                    steps {
-                        echo "On Branch B"
-                    }
-                }
-                stage('Branch C') {
-
-                    stages {
-                        stage('Nested 1') {
-                            steps {
-                                echo "In stage Nested 1 within Branch C"
-                            }
-                        }
-                        stage('Nested 2') {
-                            steps {
-                                echo "In stage Nested 2 within Branch C"
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+node('node-1') {
+def x = 10
+stage('Test') {
+sh 'echo ${x}'
+}
 }
