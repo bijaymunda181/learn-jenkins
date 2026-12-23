@@ -135,8 +135,8 @@
 // }
 
 node('node-1') {
-def x = 10
-stage('Test') {
-sh 'echo ${x}'
-}
+  def x = 10
+  stage('Test') {
+    sh 'echo ${x}'
+  }
 }
