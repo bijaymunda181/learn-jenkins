@@ -137,8 +137,12 @@
 node('node-1') {
   def x = 10
   env.y = 20
+  def samplef() {
+  print "XYZ Function"
+  }
   stage('Test') {
     print x
     sh 'echo y - ${y}'
+    samplef()
   }
 }
