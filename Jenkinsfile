@@ -35,10 +35,7 @@ pipeline {
 
     stages {
         stage('Example') {
-                input {
-                        message "Should we continue?"
-                        ok "Yes, we should."
-                        }
+
                 steps {
 
                     echo "Hello ${params.PERSON}"
@@ -53,6 +50,16 @@ pipeline {
                 }
             }
         stage('Compile') {
+               // input {
+               //         message "Should we continue?"
+               //         ok "Yes, we should."
+               //         }
+
+
+                when {
+                  branch 'production'
+                }
+
             steps {
                 echo "${TEST_URL}"
 
