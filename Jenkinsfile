@@ -137,6 +137,6 @@
 node('node-1') {
   def x = 10
   stage('Test') {
-    sh 'echo ${x}'
+    print x
   }
 }
