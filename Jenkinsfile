@@ -36,6 +36,10 @@ pipeline {
     stages {
         stage('Example') {
                 steps {
+                        input {
+                                message "Should we continue?"
+                                ok "Yes, we should."
+                                }
                     echo "Hello ${params.PERSON}"
 
                     echo "Biography: ${params.BIOGRAPHY}"
